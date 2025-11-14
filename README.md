@@ -102,3 +102,6 @@ No real money
 Safe to experiment
 
 Perfect for practice
+<img width="1919" height="795" alt="Screenshot 2025-11-14 210500" src="https://github.com/user-attachments/assets/5747760f-9be8-482f-a184-edcb8ef8ce9b" />
+<img width="1841" height="767" alt="Screenshot 2025-11-14 210514" src="https://github.com/user-attachments/assets/ed25ad20-69a0-4964-aac6-f679caf68e37" />
+
