@@ -1,0 +1,13 @@
+import React from "react";
+import WalletGenerator from "./components/WalletGenerator";
+
+function App() {
+  return (
+    <div style={{ minHeight: "100vh", background: "#f7fafc", padding: 28 }}>
+      <h1>Crypto Wallet for Newbies — Demo</h1>
+      <WalletGenerator />
+    </div>
+  );
+}
+
+export default App;

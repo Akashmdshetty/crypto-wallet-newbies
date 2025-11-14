@@ -1,35 +1,35 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// src/App.jsx
+import React, { useState } from "react";
+import "./App.css";
+import WalletGenerator from "./components/WalletGenerator";
+import SendFlow from "./components/SendFlow";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  // central wallet state (shared between generator and send flow)
+  const [wallet, setWallet] = useState(null);
+  const [showSend, setShowSend] = useState(false);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app-container">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
+        <h1>Crypto Wallet for Newbies — Demo</h1>
+        <div style={{ display: "flex", gap: 8 }}>
+          <button className="btn" onClick={() => setShowSend(true)} disabled={!wallet}>
+            Send Crypto
+          </button>
+          <button className="btn secondary" onClick={() => window.location.reload()}>
+            Refresh
+          </button>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
 
-export default App
+      {!showSend ? (
+        <>
+          <WalletGenerator wallet={wallet} onWalletChange={setWallet} />
+        </>
+      ) : (
+        <SendFlow wallet={wallet} onClose={() => setShowSend(false)} />
+      )}
+    </div>
+  );
+}
